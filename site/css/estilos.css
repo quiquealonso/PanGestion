@@ -1045,3 +1045,183 @@ h3 {
 .notfound .hero__cta {
   justify-content: center;
 }
+
+/* ---------- Botones de idioma y de tema ---------- */
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 18px;
+}
+.nav__tools--legal {
+  margin-left: auto;
+  margin-right: 12px;
+}
+.nav__tools--float {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
+.tool {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.82rem var(--font-head);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.tool:hover {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #0b1324;
+}
+.tool svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tool__moon,
+[data-theme='dark'] .tool__sun {
+  display: none;
+}
+[data-theme='dark'] .tool__moon {
+  display: block;
+}
+@media (max-width: 760px) {
+  .nav__tools {
+    margin-left: auto;
+    margin-right: 10px;
+  }
+  .nav__toggle {
+    order: 3;
+  }
+}
+
+/* ---------- Capturas en el tema de la web (capturas/claro y capturas/oscuro) ---------- */
+.shot--oscuro,
+[data-theme='dark'] .shot--claro {
+  display: none;
+}
+[data-theme='dark'] .shot--oscuro {
+  display: block;
+}
+/* El movil enseña la captura entera, sin recortar los lados */
+.frame--phone {
+  aspect-ratio: auto;
+}
+.frame--phone img {
+  height: auto;
+  aspect-ratio: 520 / 1126;
+}
+
+/* En ingles el texto no se ve hasta que esta traducido (js/i18n.js) */
+.i18n-wait body {
+  opacity: 0;
+}
+
+/* ---------- Modo oscuro ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --cream: #10182b;
+  --cream-2: #141e34;
+  --paper: #1a2540;
+  --text: #dbe3f3;
+  --muted: #a7b3cc;
+  --crust: #fbbf24;
+  --crust-dark: #fcd34d;
+  --line: #2a3654;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --heading: #fbf5ea;
+}
+[data-theme='dark'] :focus-visible {
+  outline-color: #93c5fd;
+}
+[data-theme='dark'] h1,
+[data-theme='dark'] h2,
+[data-theme='dark'] h3,
+[data-theme='dark'] .nav__logo,
+[data-theme='dark'] .btn--ghost,
+[data-theme='dark'] .pain__before,
+[data-theme='dark'] .faq summary,
+[data-theme='dark'] .tour__tabs button,
+[data-theme='dark'] .tool {
+  color: var(--heading);
+}
+[data-theme='dark'] .tool:hover {
+  color: #0b1324;
+}
+[data-theme='dark'] .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+[data-theme='dark'] .nav {
+  background: rgba(16, 24, 43, 0.86);
+}
+[data-theme='dark'] .nav.is-scrolled {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+[data-theme='dark'] .nav__toggle {
+  background: var(--paper);
+}
+[data-theme='dark'] .hero {
+  background:
+    radial-gradient(900px 500px at 85% 20%, rgba(251, 191, 36, 0.16), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--cream);
+  background-blend-mode: normal;
+}
+[data-theme='dark'] .hl {
+  background: linear-gradient(180deg, transparent 62%, rgba(251, 191, 36, 0.4) 62%);
+}
+[data-theme='dark'] .section--dark {
+  background:
+    radial-gradient(800px 400px at 10% 0%, rgba(125, 211, 252, 0.1), transparent 60%),
+    radial-gradient(700px 400px at 100% 100%, rgba(251, 191, 36, 0.1), transparent 60%),
+    #0a1120;
+}
+[data-theme='dark'] .tour__tabs button[aria-selected='true'] {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #0b1324;
+}
+[data-theme='dark'] .plan--featured {
+  border-color: var(--amber);
+}
+[data-theme='dark'] .hero__badge,
+[data-theme='dark'] .privacy-notice {
+  border: 1px solid var(--line);
+}
+[data-theme='dark'] .plan li::before,
+[data-theme='dark'] .hero__checks li::before,
+[data-theme='dark'] .ticks li::before {
+  background: #15803d;
+}
+[data-theme='dark'] .plan li::before {
+  background: none;
+  color: #4ade80;
+}
+[data-theme='dark'] .legal mark {
+  color: #0b1324;
+}
+[data-theme='dark'] .frame--phone {
+  border-color: #050a14;
+}
+/* Las capturas ocupan todo el ancho de su marco */
+.frame > img {
+  width: 100%;
+}
+/* Los dos moviles con su propia altura (sin estirarse al del otro) */
+.phones {
+  align-items: flex-start;
+}

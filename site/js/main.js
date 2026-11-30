@@ -3,13 +3,18 @@
 (function () {
   'use strict';
 
+  /** Texto en el idioma de la pagina (ver i18n.js). */
+  function t(text) {
+    return window.I18N ? window.I18N.t(text) : text;
+  }
+
   // ---------- Menu movil ----------
   var toggle = document.querySelector('.nav__toggle');
   var menu = document.getElementById('menu');
   toggle.addEventListener('click', function () {
     var open = toggle.getAttribute('aria-expanded') !== 'true';
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    toggle.setAttribute('aria-label', t(open ? 'Cerrar menú' : 'Abrir menú'));
     menu.classList.toggle('is-open', open);
   });
   menu.addEventListener('click', function (event) {
@@ -59,21 +64,36 @@
     });
   });
 
-  // Recorrido de pantallas
+  // Recorrido de pantallas: captura del tema que se esta viendo (capturas/claro u oscuro)
   var tourImg = document.getElementById('tour-img');
   var tourText = document.getElementById('tour-text');
-  tabs(document.querySelector('.tour__tabs'), function (button) {
-    var src = 'assets/capturas/' + button.dataset.shot + '.webp';
+  var tourTabs = document.querySelector('.tour__tabs');
+  function shotFolder() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'oscuro' : 'claro';
+  }
+  function showShot(button) {
+    var src = 'assets/capturas/' + shotFolder() + '/' + button.dataset.shot + '.webp';
+    tourImg.alt = t('Pantalla de ' + button.textContent.trim() + ' en PanGestión');
+    tourText.textContent = button.dataset.text;
     if (tourImg.getAttribute('src') === src) return;
     tourImg.classList.add('is-changing');
     var preload = new Image();
     preload.onload = function () {
       tourImg.src = src;
-      tourImg.alt = 'Pantalla de ' + button.textContent.trim() + ' en PanGestión';
-      tourText.textContent = button.dataset.text;
       tourImg.classList.remove('is-changing');
     };
     preload.src = src;
+  }
+  function selectedShot() {
+    return tourTabs.querySelector('[aria-selected="true"]');
+  }
+  tabs(tourTabs, showShot);
+  showShot(selectedShot());
+  document.addEventListener('themechange', function () {
+    showShot(selectedShot());
+  });
+  document.addEventListener('langchange', function () {
+    showShot(selectedShot());
   });
 
   // ---------- Aparecer al hacer scroll ----------
@@ -102,15 +122,19 @@
   }
 
   // ---------- Precios (se configuran en data-price del HTML) ----------
-  document.querySelectorAll('.plan').forEach(function (plan) {
-    plan.querySelector('.plan__price').textContent = plan.dataset.price || 'Pide presupuesto';
-  });
+  function paintPrices() {
+    document.querySelectorAll('.plan').forEach(function (plan) {
+      plan.querySelector('.plan__price').textContent = plan.dataset.price || t('Pide presupuesto');
+    });
+  }
+  paintPrices();
+  document.addEventListener('langchange', paintPrices);
 
   // Al pulsar "Me interesa" se apunta el plan en el formulario
   var form = document.getElementById('contact-form');
   document.querySelectorAll('[data-plan]').forEach(function (link) {
     link.addEventListener('click', function () {
-      form.elements.mensaje.value = 'Me interesa el plan ' + link.dataset.plan + '. ';
+      form.elements.mensaje.value = t('Me interesa el plan') + ' ' + t(link.dataset.plan) + '. ';
     });
   });
 
@@ -130,10 +154,10 @@
   function validate() {
     var f = form.elements;
     var contact = f.contacto.value.trim();
-    var ok = check(f.nombre, f.nombre.value.trim().length < 2 ? 'Escribe tu nombre.' : '');
-    ok = check(f.negocio, f.negocio.value.trim().length < 2 ? 'Escribe el nombre de tu negocio.' : '') && ok;
-    ok = check(f.contacto, !contact ? 'Dinos cómo contactarte.' : !EMAIL.test(contact) && !PHONE.test(contact)
-      ? 'Escribe un email (nombre@correo.es) o un teléfono de 9 cifras.' : '') && ok;
+    var ok = check(f.nombre, f.nombre.value.trim().length < 2 ? t('Escribe tu nombre.') : '');
+    ok = check(f.negocio, f.negocio.value.trim().length < 2 ? t('Escribe el nombre de tu negocio.') : '') && ok;
+    ok = check(f.contacto, !contact ? t('Dinos cómo contactarte.') : !EMAIL.test(contact) && !PHONE.test(contact)
+      ? t('Escribe un email (nombre@correo.es) o un teléfono de 9 cifras.') : '') && ok;
     return ok;
   }
   ['nombre', 'negocio', 'contacto'].forEach(function (name) {
@@ -147,13 +171,13 @@
     var f = form.elements;
     if (f.elements['pg-hp-x7'].value) return; // trampa para bots
     if (!validate()) {
-      note.textContent = 'Revisa los campos marcados.';
+      note.textContent = t('Revisa los campos marcados.');
       form.querySelector('[aria-invalid="true"]').focus();
       return;
     }
     var email = form.dataset.email;
     if (!email) {
-      note.textContent = 'El formulario de contacto estará disponible muy pronto.';
+      note.textContent = t('El formulario de contacto estará disponible muy pronto.');
       return;
     }
     var body = [
@@ -166,7 +190,7 @@
     window.location.href =
       'mailto:' + email + '?subject=' + encodeURIComponent('Demo de PanGestión · ' + f.negocio.value.trim()) +
       '&body=' + encodeURIComponent(body);
-    note.textContent = 'Se ha abierto tu correo con el mensaje. Envíalo y te responderemos lo antes posible.';
+    note.textContent = t('Se ha abierto tu correo con el mensaje. Envíalo y te responderemos lo antes posible.');
   });
 
   var year = document.getElementById('year');
