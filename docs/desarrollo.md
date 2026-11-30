@@ -198,4 +198,4 @@ python -m http.server 8766 --directory site
 ```
 
 En producción se publica en la raíz de GitHub Pages y la app en `/app/` (ver [despliegue.md](despliegue.md)).
-Las capturas de `site/assets/capturas/` son de la app con los datos de ejemplo.
+Las capturas de `site/assets/capturas/` son de la app con los datos de ejemplo, en dos carpetas: `claro/` y `oscuro/` (la web enseña las del tema que esté usando). El móvil del cliente (`movil-pedido`) solo está en `claro/` porque la web de pedidos no tiene modo oscuro.

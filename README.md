@@ -29,8 +29,8 @@ Sustituye la libreta de encargos, el WhatsApp, las comandas en papel y las cuent
 Todo funciona en el navegador (móvil, tablet u ordenador) y se puede instalar como una app sin pasar por ninguna tienda de aplicaciones.
 
 <p align="center">
-  <img src="site/assets/capturas/inicio-panaderia.webp" alt="Inicio de una panadería: pedidos pendientes, en proceso y listos, facturación y más vendidos" width="49%">
-  <img src="site/assets/capturas/cocina.webp" alt="Pantalla de cocina con las comandas de cada mesa" width="49%">
+  <img src="site/assets/capturas/claro/inicio-panaderia.webp" alt="Inicio de una panadería: pedidos pendientes, en proceso y listos, facturación y más vendidos" width="49%">
+  <img src="site/assets/capturas/claro/cocina.webp" alt="Pantalla de cocina con las comandas de cada mesa" width="49%">
 </p>
 
 ## Qué hace
