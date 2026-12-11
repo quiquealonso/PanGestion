@@ -20,10 +20,14 @@ interface ReadyAlert {
 /** Avisos que se quedan en pantalla como maximo. */
 const MAX_ALERTS = 5;
 
+/** Para quien no es camarero (p. ej. el admin en cocina) el aviso es breve y en silencio: se va solo. */
+const BRIEF_MS = 2000;
+
 /**
  * Avisos al camarero cuando cocina o barra deja algo listo ("Mesa 4 · 2× Burger") y al repartidor cuando
  * un pedido a domicilio queda listo para llevar ("🏍️ #57 · 21:30 · C/ Mayor 12").
- * Suenan y vibran, y se quedan hasta que se tocan (llevan a la comanda) o se cierran.
+ * Al camarero y al repartidor les suenan, vibran y se quedan hasta que se tocan (llevan a la comanda) o se cierran.
+ * A los demas que sirven (admin) les sale breve, sin sonido, y se va solo: no tapan la pantalla de cocina.
  * Con la pestana oculta, si el usuario lo ha permitido, tambien sale una notificacion del sistema.
  */
 @Component({
@@ -153,7 +157,7 @@ export class ReadyAlertsComponent implements OnInit {
     const mine = !!event.waiterName && event.waiterName === this.auth.user()?.name;
     const hint = 'Listo para servir' + (mine ? ' · tu mesa' : event.waiterName ? ' · mesa de ' + event.waiterName : '');
     this.add({ mine, title: `🔔 Mesa ${event.tableLabel}`, items: event.items, hint, route: ['/service', event.sessionId] },
-      `Mesa ${event.tableLabel}: listo para servir`, `ready-${event.sessionId}`);
+      `Mesa ${event.tableLabel}: listo para servir`, `ready-${event.sessionId}`, !this.auth.isWaiter());
   }
 
   private addDelivery(event: DeliveryEvent): void {
@@ -162,8 +166,13 @@ export class ReadyAlertsComponent implements OnInit {
       `Pedido #${event.orderId} listo para llevar`, `delivery-${event.orderId}`);
   }
 
-  private add(alert: Omit<ReadyAlert, 'key' | 'at'>, systemTitle: string, tag: string): void {
-    this.alerts.update((alerts) => [{ ...alert, key: this.nextKey++, at: new Date() }, ...alerts].slice(0, MAX_ALERTS));
+  private add(alert: Omit<ReadyAlert, 'key' | 'at'>, systemTitle: string, tag: string, brief = false): void {
+    const key = this.nextKey++;
+    this.alerts.update((alerts) => [{ ...alert, key, at: new Date() }, ...alerts].slice(0, MAX_ALERTS));
+    if (brief) {
+      setTimeout(() => this.dismiss(key), BRIEF_MS);
+      return;
+    }
     beep();
     vibrate();
     if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
