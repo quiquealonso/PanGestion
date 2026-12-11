@@ -21,7 +21,7 @@
           @for (f of byColumn().get(column.status); track f.ticket.source + f.ticket.refId + '/' + f.ticket.round) {
             <article class="ticket ticket--{{ f.ticket.source.toLowerCase() }} {{ urgency(f.ticket) }}">
               <header class="ticket__head">
-                <strong>{{ f.ticket.label }}@if (f.ticket.source === 'LLEVAR') { <small>{{ customer(f.ticket) }}</small>}</strong>
+                <strong>@if (isDelivery(f.ticket)) {<span class="ticket__moto" title="A domicilio" aria-label="A domicilio">🏍️</span>}{{ f.ticket.label }}@if (f.ticket.source === 'LLEVAR') { <small>{{ customer(f.ticket) }}</small>}</strong>
                 @if (column.next && hasSeveral(f.items)) {
                   <button type="button" class="ticket__all" (click)="move(f.items, column.next)"
                           [attr.aria-label]="'Pasar todo ' + f.ticket.label">Todo →</button>
@@ -29,7 +29,7 @@
                 @if (f.ticket.source === 'MESA') {
                   <span class="ticket__time" title="Minutos desde que se pidió">{{ minutes(f.ticket.time) }}'</span>
                 } @else {
-                  <span class="ticket__time" title="Hora de recogida">{{ f.ticket.time | date: 'HH:mm' }}</span>
+                  <span class="ticket__time" [title]="isDelivery(f.ticket) ? 'Hora de entrega' : 'Hora de recogida'">{{ f.ticket.time | date: 'HH:mm' }}</span>
                 }
               </header>
               @if (f.ticket.notes) {
