@@ -266,6 +266,8 @@ los camareros reciben un aviso cuando cocina tiene algo listo». Todo es **solo 
   (1, 2, 5, 10, 15 s) y expone `on(scope)` y `ready$`. El shell lo arranca en bares y restaurantes.
 - `shared/ready-alerts.component.ts`: aviso «🔔 Mesa 4 · 2× Burger · Listo para servir» con pitido (`shared/sound.ts`) y
   vibración; tocarlo lleva a la comanda. Con la pestaña oculta y permiso concedido («🔔 Activar avisos»), notificación del sistema.
+  Solo el camarero lo tiene fijo y con sonido; al admin (u otro rol que sirve) le sale 2 s, en silencio, y se va solo para no
+  tapar la pantalla de cocina.
 - Cocina pita al llegar un ticket nuevo. Las pantallas muestran «En directo / Reconectando…» y dejan un refresco lento de respaldo.
 
 ### Fase 5 · Barra y cobros (`/bar`)
