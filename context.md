@@ -547,6 +547,8 @@ Cambios pedidos al usar la app. Cada apartado dice qué hace, cómo está hecho,
 - Las pestañas no tienen fondo propio en su franja (antes un rectángulo de `var(--bg)` cortaba el degradado de la página): cada
   botón es opaco (`var(--panel-strong)`) para leerse cuando la lista pasa por detrás al hacer scroll (la franja es `sticky`).
 - Icono del reparto en toda la app: moto 🏍️ (menú, avisos, pedidos, nuevo pedido y web pública).
+- Cocina y barra: los pedidos a domicilio llevan 🏍️ delante del número («🏍️ #655 Ana Torres»), para distinguirlos de los de
+  recoger; la hora es la de entrega. Sale del `detail` del ticket («Cliente · domicilio HH:mm»), sin cambios en la API.
 - **Estado: cerrado.** La pantalla del repartidor queda así como resultado final (28-10-2026): cabecera con iniciales y nombre,
   sin menús, cuatro pestañas (Para llevar / Míos / En cocina / Entregados) y hoja de acciones. Cambios futuros, a partir de aquí.
 - Al tocar una, **hoja desde abajo** con botones grandes: «🏍️ Me lo llevo» / «✓ Entregado» / «No me lo llevo», «🗺 Mapa» (abre la

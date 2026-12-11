@@ -202,6 +202,11 @@ export class KitchenPageComponent implements OnInit {
     return ticket.detail.split(' · ')[0];
   }
 
+  /** Pedido a domicilio (lo lleva el repartidor): el detalle es "Cliente · domicilio HH:mm". */
+  isDelivery(ticket: KitchenTicket): boolean {
+    return ticket.source === 'LLEVAR' && ticket.detail.includes(' · domicilio ');
+  }
+
   /** Minutos desde una hora (para el color de urgencia). */
   minutes(time: string | null): number {
     return time ? Math.max(0, Math.floor((this.now() - new Date(time).getTime()) / 60_000)) : 0;
